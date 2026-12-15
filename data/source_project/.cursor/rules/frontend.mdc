@@ -1,0 +1,24 @@
+---
+description: Rules for the React frontend
+globs: frontend/**/*.tsx, frontend/**/*.ts
+alwaysApply: false
+---
+
+# Frontend rules
+
+## Styling
+- Use Tailwind utility classes only, no CSS modules.
+- Primary color is **teal** (`teal-700` = `#0F766E`). Do not use `indigo-*` classes anymore.
+
+## RTL - updated guideline (2026-12-08)
+This replaces the older guideline of hard-coding `dir="rtl"` and mirroring `pl-*`/`pr-*`.
+- Set `dir` dynamically from the active locale: `rtl` for Hebrew and Arabic, `ltr` for English.
+- Use **CSS logical properties only**: Tailwind `ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`.
+  Never use `pl-*`, `pr-*`, `ml-*`, `mr-*`, `left-*`, `right-*` for layout.
+- Icons that show direction (arrows, chevrons) must flip with `rtl:rotate-180`.
+- Code blocks, URLs and API paths stay LTR even inside RTL pages.
+
+## i18n
+- All visible strings go through `t('key')` from `react-i18next`.
+- Supported locales: `he` (default), `en`, `ar`.
+- Never concatenate translated strings; use interpolation.

@@ -1,0 +1,1973 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-15T19:38:42+00:00",
+  "sources": [
+    {
+      "tool": "claude_code",
+      "root_path": "data/source_project",
+      "files": [
+        {
+          "path": ".claude/notes/db-changelog.md",
+          "last_modified": "2026-12-15T15:50:18+00:00",
+          "hash": "sha256:b17b558990d8d23aa1f9ec033170888bc3afbe5cfd8f1b5b73120e8257fb2f7c"
+        },
+        {
+          "path": ".claude/notes/decisions.md",
+          "last_modified": "2026-12-15T15:49:55+00:00",
+          "hash": "sha256:7ec7a75158c3a68427bb9fa3ae82a2abb429dcc1ababeaa4a3086929923bdd88"
+        },
+        {
+          "path": ".claude/plans/billing-integration.md",
+          "last_modified": "2026-12-15T15:50:18+00:00",
+          "hash": "sha256:c57c44ee441941bc6188fb5d2bd56af7892a7c1d8cdc509c889b7ef2060e3ac0"
+        },
+        {
+          "path": "CLAUDE.md",
+          "last_modified": "2026-12-15T15:49:55+00:00",
+          "hash": "sha256:fc200cfc4b9e893604f2169db9e61674c2a21e834611daa33c575705f7a5fb4e"
+        }
+      ]
+    },
+    {
+      "tool": "cursor",
+      "root_path": "data/source_project",
+      "files": [
+        {
+          "path": ".cursor/notes/session-2026-12-12.md",
+          "last_modified": "2026-12-15T15:50:18+00:00",
+          "hash": "sha256:ff3b8a6ec0ac7986bdb90371f0cb8536f45878c0ff24f83a13d37b7d9ee8ca97"
+        },
+        {
+          "path": ".cursor/rules/backend.mdc",
+          "last_modified": "2026-12-15T15:50:18+00:00",
+          "hash": "sha256:ebb0d7b50f779eaf1330d3dfcbd4afdb5d25583e0988ce4aec29091e3fc9c557"
+        },
+        {
+          "path": ".cursor/rules/frontend.mdc",
+          "last_modified": "2026-12-15T15:50:18+00:00",
+          "hash": "sha256:cfc590a227412513ceff85afa01dfd24a97b7e73fcf6f6a0c17d3430c3e2eb86"
+        },
+        {
+          "path": ".cursor/rules/testing.mdc",
+          "last_modified": "2026-12-15T15:50:18+00:00",
+          "hash": "sha256:ca2fdaaf30da2f24a117b20b0de08d5077d13a11ddd605f9de2ee8bb05754a52"
+        }
+      ]
+    },
+    {
+      "tool": "kiro",
+      "root_path": "data/source_project",
+      "files": [
+        {
+          "path": ".kiro/specs/task-comments/design.md",
+          "last_modified": "2026-12-15T15:49:55+00:00",
+          "hash": "sha256:69619a5cfc91ca564fb66b562301cf388a38e9556a1fb6fe9bc43d0c86430494"
+        },
+        {
+          "path": ".kiro/specs/task-comments/requirements.md",
+          "last_modified": "2026-12-15T15:49:55+00:00",
+          "hash": "sha256:e14f5f79a6e3f9809585d64dcc13c2b79b1de7f98b75de1078cad29e4bdef7bd"
+        },
+        {
+          "path": ".kiro/specs/task-comments/tasks.md",
+          "last_modified": "2026-12-15T15:49:55+00:00",
+          "hash": "sha256:97ec9eceb39f4fd89d81c934b142c93c0d6e405f69503578af34c9108e04976d"
+        },
+        {
+          "path": ".kiro/steering/design.md",
+          "last_modified": "2026-12-15T15:49:35+00:00",
+          "hash": "sha256:f0daec14499b4cc34d2c78e75668218ed35fca267216890c2fc9ec15531f7f8b"
+        },
+        {
+          "path": ".kiro/steering/product.md",
+          "last_modified": "2026-12-15T15:49:35+00:00",
+          "hash": "sha256:f0548b30a47d55618d52b70bc25bc87071797da0fe17c939beceac7da658ae66"
+        },
+        {
+          "path": ".kiro/steering/structure.md",
+          "last_modified": "2026-12-15T15:49:35+00:00",
+          "hash": "sha256:05acd8d8e1956ede2489248bfcd56ed2d8835caebc991ae97470f247d2373b79"
+        },
+        {
+          "path": ".kiro/steering/tech.md",
+          "last_modified": "2026-12-15T15:49:35+00:00",
+          "hash": "sha256:6e2b6d9c29d9ad9f71c46c9b264ec0c9e04b1cf54ec1b54a4ee7f19222c9d22c"
+        }
+      ]
+    }
+  ],
+  "items": {
+    "decisions": [
+      {
+        "id": "dec-3f1e5b04-001",
+        "title": "State management: Zustand",
+        "summary": "Use Zustand for client-side UI state instead of Redux Toolkit.",
+        "topic": "state-management",
+        "tags": [
+          "ui",
+          "frontend"
+        ],
+        "status": "active",
+        "observed_at": "2026-11-05",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/decisions.md",
+          "anchor": "## 2026-11-05 - State management: Zustand",
+          "line_range": [
+            5,
+            7
+          ]
+        },
+        "rationale": "Much less boilerplate; server state is already handled by TanStack Query."
+      },
+      {
+        "id": "dec-3f1e5b04-002",
+        "title": "Background jobs: Celery",
+        "summary": "Email notifications are sent from a Celery worker with Redis as the broker.",
+        "topic": "background-jobs",
+        "tags": [
+          "backend"
+        ],
+        "status": "superseded",
+        "observed_at": "2026-11-12",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/decisions.md",
+          "anchor": "## 2026-11-12 - Background jobs: Celery",
+          "line_range": [
+            9,
+            10
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-3f1e5b04-003",
+        "title": "Billing provider: Stripe",
+        "summary": "Use Stripe Checkout and Stripe webhooks for billing the paid Team plan.",
+        "topic": "billing",
+        "tags": [
+          "payment"
+        ],
+        "status": "active",
+        "observed_at": "2026-11-25",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/decisions.md",
+          "anchor": "## 2026-11-25 - Billing provider: Stripe",
+          "line_range": [
+            12,
+            14
+          ]
+        },
+        "rationale": "Stripe has better test tooling compared to Paddle."
+      },
+      {
+        "id": "dec-3f1e5b04-004",
+        "title": "Primary color changed to Teal",
+        "summary": "Change primary color from Indigo `#4F46E5` to Teal `#0F766E`. Replace all `indigo-*` Tailwind classes with `teal-*`.",
+        "topic": "primary-color",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-11-28",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/decisions.md",
+          "anchor": "## 2026-11-28 - Primary color changed to Teal",
+          "line_range": [
+            16,
+            20
+          ]
+        },
+        "rationale": "Indigo buttons failed WCAG AA contrast on the dark board background, and teal matches the new logo."
+      },
+      {
+        "id": "dec-3f1e5b04-005",
+        "title": "Arabic added as UI language",
+        "summary": "Add Arabic as a third UI language. Translation file: `frontend/src/i18n/ar.json`.",
+        "topic": "ui-languages",
+        "tags": [
+          "i18n",
+          "frontend"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-03",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/decisions.md",
+          "anchor": "## 2026-12-03 - Arabic added as a UI language",
+          "line_range": [
+            22,
+            24
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-3f1e5b04-006",
+        "title": "Background jobs: replace Celery with RQ",
+        "summary": "Replace Celery with RQ (Redis Queue) for background jobs due to high memory usage.",
+        "topic": "background-jobs",
+        "tags": [
+          "backend"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-05",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/decisions.md",
+          "anchor": "## 2026-12-05 - Background jobs: replace Celery with RQ",
+          "line_range": [
+            26,
+            29
+          ]
+        },
+        "rationale": "Celery workers used ~300 MB of RAM, pushing us over the 512 MB Render limit."
+      },
+      {
+        "id": "dec-29759012-001",
+        "title": "Use Stripe for billing integration",
+        "summary": "Stripe chosen as the billing provider for handling payments and subscriptions.",
+        "topic": "billing-provider",
+        "tags": [
+          "billing",
+          "integration"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-11",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/plans/billing-integration.md",
+          "anchor": "# Plan: Billing integration with Stripe",
+          "line_range": [
+            1,
+            1
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-29759012-002",
+        "title": "Use Python for billing webhooks",
+        "summary": "Python selected for implementing the billing webhooks in `backend/app/billing/webhooks.py`.",
+        "topic": "billing-webhooks",
+        "tags": [
+          "billing",
+          "backend"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-11",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/plans/billing-integration.md",
+          "anchor": "## WARNING - sensitive code (2026-12-11)",
+          "line_range": [
+            17,
+            17
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-03b85d94-001",
+        "title": "Use Tailwind utility classes",
+        "summary": "Tailwind utility classes are the only styling method allowed, replacing CSS modules.",
+        "topic": "styling",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/frontend.mdc",
+          "anchor": "## Styling",
+          "line_range": [
+            10,
+            10
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-03b85d94-002",
+        "title": "Primary color is teal",
+        "summary": "The primary color is teal (`teal-700` = `#0F766E`), replacing `indigo-*` classes.",
+        "topic": "primary-color",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/frontend.mdc",
+          "anchor": "## Styling",
+          "line_range": [
+            11,
+            11
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-03b85d94-008",
+        "title": "Supported locales",
+        "summary": "Supported locales are `he` (default), `en`, and `ar`.",
+        "topic": "ui-languages",
+        "tags": [
+          "i18n",
+          "ui"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/frontend.mdc",
+          "anchor": "## i18n",
+          "line_range": [
+            23,
+            23
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-187bfd7e-001",
+        "title": "Backend Testing Framework",
+        "summary": "Use pytest with a real PostgreSQL test database from docker compose, not SQLite.",
+        "topic": "testing-framework",
+        "tags": [
+          "backend",
+          "testing"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/testing.mdc",
+          "anchor": "# Testing",
+          "line_range": [
+            8,
+            8
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-187bfd7e-002",
+        "title": "Frontend Testing Tools",
+        "summary": "Use Vitest and React Testing Library for frontend testing.",
+        "topic": "testing-tools",
+        "tags": [
+          "frontend",
+          "testing"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/testing.mdc",
+          "anchor": "# Testing",
+          "line_range": [
+            9,
+            9
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-92655584-001",
+        "title": "No real-time updates in v1",
+        "summary": "Comments are refreshed by polling every 30 seconds using TanStack Query `refetchInterval`. WebSockets were rejected due to the 512 MB memory limit of the Render free tier.",
+        "topic": "real-time-updates",
+        "tags": [
+          "api",
+          "performance"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-09",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/specs/task-comments/design.md",
+          "anchor": "## Decision: no real-time updates in v1",
+          "line_range": [
+            24,
+            27
+          ]
+        },
+        "rationale": "Memory limit constraints on the Render free tier."
+      },
+      {
+        "id": "dec-ec793db8-001",
+        "title": "Primary color Indigo",
+        "summary": "Primary color set to Indigo `#4F46E5` for buttons, links, and active board column.",
+        "topic": "primary-color",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-10-20",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/design.md",
+          "anchor": "## Colors",
+          "line_range": [
+            11,
+            11
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-ec793db8-002",
+        "title": "Neutral greys from Tailwind slate",
+        "summary": "Neutral greys chosen from the Tailwind `slate` palette.",
+        "topic": "neutral-colors",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-10-20",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/design.md",
+          "anchor": "## Colors",
+          "line_range": [
+            12,
+            12
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-ec793db8-003",
+        "title": "Success and Danger colors",
+        "summary": "Success color set to `#16A34A` and Danger color set to `#DC2626`.",
+        "topic": "status-colors",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-10-20",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/design.md",
+          "anchor": "## Colors",
+          "line_range": [
+            13,
+            13
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-ec793db8-004",
+        "title": "Font family Rubik",
+        "summary": "Font family chosen as **Rubik** with fallback `system-ui`, supporting Hebrew and Latin.",
+        "topic": "typography",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-10-20",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/design.md",
+          "anchor": "## Typography",
+          "line_range": [
+            16,
+            16
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-0eb50da9-001",
+        "title": "Supported UI languages",
+        "summary": "Interface translated into Hebrew and English at launch, with Hebrew as the default locale.",
+        "topic": "ui-languages",
+        "tags": [
+          "ui",
+          "localization"
+        ],
+        "status": "active",
+        "observed_at": "2026-10-22",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/product.md",
+          "anchor": "## Supported UI languages",
+          "line_range": [
+            15,
+            16
+          ]
+        },
+        "rationale": "Russian was considered but rejected due to insufficient demand in the beta survey."
+      },
+      {
+        "id": "dec-b06a1ca3-001",
+        "title": "React for Frontend",
+        "summary": "The frontend is built using React.",
+        "topic": "frontend-framework",
+        "tags": [
+          "ui",
+          "framework"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/structure.md",
+          "anchor": "# Project Structure",
+          "line_range": [
+            9,
+            9
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-b06a1ca3-002",
+        "title": "FastAPI for Backend",
+        "summary": "The backend uses FastAPI as the web framework.",
+        "topic": "backend-framework",
+        "tags": [
+          "api",
+          "framework"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/structure.md",
+          "anchor": "# Project Structure",
+          "line_range": [
+            14,
+            14
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-b06a1ca3-003",
+        "title": "SQLAlchemy for Models",
+        "summary": "SQLAlchemy is used for defining database models.",
+        "topic": "orm",
+        "tags": [
+          "database",
+          "models"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/structure.md",
+          "anchor": "# Project Structure",
+          "line_range": [
+            16,
+            16
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-b06a1ca3-004",
+        "title": "Alembic for Migrations",
+        "summary": "Alembic is used for managing database migrations.",
+        "topic": "database-migrations",
+        "tags": [
+          "database",
+          "migrations"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/structure.md",
+          "anchor": "# Project Structure",
+          "line_range": [
+            18,
+            18
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-40157a0e-001",
+        "title": "React 19 + TypeScript for Frontend",
+        "summary": "Frontend uses React 19 with TypeScript, built with Vite.",
+        "topic": "frontend-framework",
+        "tags": [
+          "frontend",
+          "framework"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/tech.md",
+          "anchor": "## Frontend",
+          "line_range": [
+            8,
+            8
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-40157a0e-002",
+        "title": "Tailwind CSS for Styling",
+        "summary": "Tailwind CSS is used for styling the frontend.",
+        "topic": "styling",
+        "tags": [
+          "frontend",
+          "styling"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/tech.md",
+          "anchor": "## Frontend",
+          "line_range": [
+            9,
+            9
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-40157a0e-003",
+        "title": "TanStack Query for Server State",
+        "summary": "TanStack Query is used for managing server state in the frontend.",
+        "topic": "state-management",
+        "tags": [
+          "frontend",
+          "state"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/tech.md",
+          "anchor": "## Frontend",
+          "line_range": [
+            10,
+            10
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-40157a0e-004",
+        "title": "pnpm as Package Manager",
+        "summary": "pnpm is used as the package manager for faster installs in CI.",
+        "topic": "package-manager",
+        "tags": [
+          "frontend",
+          "tools"
+        ],
+        "status": "active",
+        "observed_at": "2026-10-21",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/tech.md",
+          "anchor": "## Frontend",
+          "line_range": [
+            11,
+            11
+          ]
+        },
+        "rationale": "faster installs in CI than npm"
+      },
+      {
+        "id": "dec-40157a0e-005",
+        "title": "Python 3.12 + FastAPI for Backend",
+        "summary": "Backend uses Python 3.12 with FastAPI, chosen over Django for async support and automatic OpenAPI docs.",
+        "topic": "backend-framework",
+        "tags": [
+          "backend",
+          "framework"
+        ],
+        "status": "active",
+        "observed_at": "2026-10-21",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/tech.md",
+          "anchor": "## Backend",
+          "line_range": [
+            14,
+            15
+          ]
+        },
+        "rationale": "the app is API-only and the team wanted async support and automatic OpenAPI docs"
+      },
+      {
+        "id": "dec-40157a0e-006",
+        "title": "SQLAlchemy 2.0 ORM + Alembic",
+        "summary": "SQLAlchemy 2.0 ORM with Alembic migrations is used for database operations.",
+        "topic": "orm",
+        "tags": [
+          "backend",
+          "database"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/tech.md",
+          "anchor": "## Backend",
+          "line_range": [
+            16,
+            16
+          ]
+        },
+        "rationale": null
+      },
+      {
+        "id": "dec-40157a0e-007",
+        "title": "PostgreSQL 16 as Database",
+        "summary": "PostgreSQL 16 is used as the database.",
+        "topic": "database",
+        "tags": [
+          "backend",
+          "database"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/tech.md",
+          "anchor": "## Backend",
+          "line_range": [
+            17,
+            17
+          ]
+        },
+        "rationale": null
+      }
+    ],
+    "rules": [
+      {
+        "id": "rul-29759012-003",
+        "title": "Verify Stripe signature in webhooks",
+        "summary": "Always verify the Stripe signature with `STRIPE_WEBHOOK_SECRET` before processing the payload.",
+        "topic": "webhook-security",
+        "tags": [
+          "security",
+          "billing"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-11",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/plans/billing-integration.md",
+          "anchor": "## WARNING - sensitive code (2026-12-11)",
+          "line_range": [
+            18,
+            18
+          ]
+        },
+        "scope": "backend"
+      },
+      {
+        "id": "rul-29759012-004",
+        "title": "Ensure idempotency in webhook handlers",
+        "summary": "Webhook handlers must be idempotent to handle Stripe event retries. Use the event ID to skip duplicates.",
+        "topic": "webhook-idempotency",
+        "tags": [
+          "billing",
+          "backend"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-11",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/plans/billing-integration.md",
+          "anchor": "## WARNING - sensitive code (2026-12-11)",
+          "line_range": [
+            19,
+            19
+          ]
+        },
+        "scope": "backend"
+      },
+      {
+        "id": "rul-29759012-005",
+        "title": "Run tests before changing webhook code",
+        "summary": "Do not modify `backend/app/billing/webhooks.py` without running `tests/billing/test_webhooks.py`.",
+        "topic": "testing-webhooks",
+        "tags": [
+          "testing",
+          "billing"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-11",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/plans/billing-integration.md",
+          "anchor": "## WARNING - sensitive code (2026-12-11)",
+          "line_range": [
+            20,
+            20
+          ]
+        },
+        "scope": "testing"
+      },
+      {
+        "id": "rul-6590a6f6-001",
+        "title": "Router file structure",
+        "summary": "Routers must live in `backend/app/api/`, one file per resource.",
+        "topic": "file-structure",
+        "tags": [
+          "backend",
+          "organization"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/backend.mdc",
+          "anchor": "# Backend rules",
+          "line_range": [
+            9,
+            9
+          ]
+        },
+        "scope": null
+      },
+      {
+        "id": "rul-6590a6f6-002",
+        "title": "Request body validation",
+        "summary": "Validate request bodies with Pydantic v2 models; never trust raw dicts.",
+        "topic": "validation",
+        "tags": [
+          "backend",
+          "security"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/backend.mdc",
+          "anchor": "# Backend rules",
+          "line_range": [
+            10,
+            10
+          ]
+        },
+        "scope": null
+      },
+      {
+        "id": "rul-6590a6f6-003",
+        "title": "Error response format",
+        "summary": "Return errors in the shape `{'detail': '...', 'code': '...'}`.",
+        "topic": "error-handling",
+        "tags": [
+          "backend",
+          "api"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/backend.mdc",
+          "anchor": "# Backend rules",
+          "line_range": [
+            11,
+            11
+          ]
+        },
+        "scope": null
+      },
+      {
+        "id": "rul-6590a6f6-004",
+        "title": "Database access",
+        "summary": "Database access only through SQLAlchemy sessions from `get_db()`; no raw SQL strings except in migrations.",
+        "topic": "database-access",
+        "tags": [
+          "backend",
+          "database"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/backend.mdc",
+          "anchor": "# Backend rules",
+          "line_range": [
+            12,
+            13
+          ]
+        },
+        "scope": null
+      },
+      {
+        "id": "rul-6590a6f6-005",
+        "title": "Migration modification",
+        "summary": "Never modify a migration that was already applied in production. Create a new revision.",
+        "topic": "migrations",
+        "tags": [
+          "backend",
+          "database"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/backend.mdc",
+          "anchor": "## Migrations",
+          "line_range": [
+            16,
+            16
+          ]
+        },
+        "scope": null
+      },
+      {
+        "id": "rul-6590a6f6-006",
+        "title": "Migration downgrade",
+        "summary": "Every migration must have a working `downgrade()`.",
+        "topic": "migrations",
+        "tags": [
+          "backend",
+          "database"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/backend.mdc",
+          "anchor": "## Migrations",
+          "line_range": [
+            17,
+            17
+          ]
+        },
+        "scope": null
+      },
+      {
+        "id": "rul-6590a6f6-007",
+        "title": "Memory limit awareness",
+        "summary": "Remember the Render free tier limit of 512 MB RAM: stream large query results, paginate list endpoints (max 100 items per page).",
+        "topic": "memory-management",
+        "tags": [
+          "backend",
+          "performance"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/backend.mdc",
+          "anchor": "## Memory limit",
+          "line_range": [
+            20,
+            21
+          ]
+        },
+        "scope": null
+      },
+      {
+        "id": "rul-03b85d94-003",
+        "title": "Dynamic RTL direction",
+        "summary": "Set `dir` dynamically based on the active locale (`rtl` for Hebrew and Arabic, `ltr` for English).",
+        "topic": "rtl",
+        "tags": [
+          "ui",
+          "i18n"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-08",
+        "date_source": "text",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/frontend.mdc",
+          "anchor": "## RTL - updated guideline (2026-12-08)",
+          "line_range": [
+            15,
+            15
+          ]
+        },
+        "scope": "frontend"
+      },
+      {
+        "id": "rul-03b85d94-004",
+        "title": "Use CSS logical properties",
+        "summary": "Use Tailwind's logical properties (`ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`) instead of physical properties.",
+        "topic": "rtl",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-08",
+        "date_source": "text",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/frontend.mdc",
+          "anchor": "## RTL - updated guideline (2026-12-08)",
+          "line_range": [
+            16,
+            17
+          ]
+        },
+        "scope": "frontend"
+      },
+      {
+        "id": "rul-03b85d94-005",
+        "title": "Flip directional icons in RTL",
+        "summary": "Icons showing direction (arrows, chevrons) must flip with `rtl:rotate-180`.",
+        "topic": "rtl",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-08",
+        "date_source": "text",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/frontend.mdc",
+          "anchor": "## RTL - updated guideline (2026-12-08)",
+          "line_range": [
+            18,
+            18
+          ]
+        },
+        "scope": "frontend"
+      },
+      {
+        "id": "rul-03b85d94-006",
+        "title": "Keep code blocks and URLs LTR",
+        "summary": "Code blocks, URLs, and API paths remain LTR even on RTL pages.",
+        "topic": "rtl",
+        "tags": [
+          "ui",
+          "i18n"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-08",
+        "date_source": "text",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/frontend.mdc",
+          "anchor": "## RTL - updated guideline (2026-12-08)",
+          "line_range": [
+            19,
+            19
+          ]
+        },
+        "scope": "frontend"
+      },
+      {
+        "id": "rul-03b85d94-007",
+        "title": "Use react-i18next for translations",
+        "summary": "All visible strings must use `t('key')` from `react-i18next`.",
+        "topic": "i18n",
+        "tags": [
+          "i18n",
+          "ui"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/frontend.mdc",
+          "anchor": "## i18n",
+          "line_range": [
+            22,
+            22
+          ]
+        },
+        "scope": "frontend"
+      },
+      {
+        "id": "rul-03b85d94-009",
+        "title": "Use interpolation for translated strings",
+        "summary": "Never concatenate translated strings; use interpolation instead.",
+        "topic": "i18n",
+        "tags": [
+          "i18n",
+          "ui"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/frontend.mdc",
+          "anchor": "## i18n",
+          "line_range": [
+            24,
+            24
+          ]
+        },
+        "scope": "frontend"
+      },
+      {
+        "id": "rul-03b85d94-010",
+        "title": "Superseded RTL guideline",
+        "summary": "The older guideline of hard-coding `dir=\"rtl\"` and mirroring `pl-*`/`pr-*` is superseded.",
+        "topic": "rtl",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "superseded",
+        "observed_at": "2026-12-08",
+        "date_source": "text",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/frontend.mdc",
+          "anchor": "## RTL - updated guideline (2026-12-08)",
+          "line_range": [
+            14,
+            14
+          ]
+        },
+        "scope": "frontend"
+      },
+      {
+        "id": "rul-187bfd7e-003",
+        "title": "Regression Tests for Bug Fixes",
+        "summary": "Every bug fix must include a regression test.",
+        "topic": "regression-testing",
+        "tags": [
+          "testing",
+          "bug-fixes"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/testing.mdc",
+          "anchor": "# Testing",
+          "line_range": [
+            10,
+            10
+          ]
+        },
+        "scope": "general"
+      },
+      {
+        "id": "rul-187bfd7e-004",
+        "title": "Minimum Code Coverage",
+        "summary": "Maintain at least 90% code coverage for `app/auth` and `app/billing`.",
+        "topic": "code-coverage",
+        "tags": [
+          "testing",
+          "coverage"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/testing.mdc",
+          "anchor": "# Testing",
+          "line_range": [
+            11,
+            11
+          ]
+        },
+        "scope": "backend"
+      },
+      {
+        "id": "rul-ec793db8-005",
+        "title": "RTL guideline for Hebrew",
+        "summary": "For Hebrew, set `dir=\"rtl\"` on the `<html>` element and mirror paddings manually with `pr-*` / `pl-*` classes where needed.",
+        "topic": "rtl",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-10-25",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/design.md",
+          "anchor": "## RTL guideline (2026-10-25)",
+          "line_range": [
+            20,
+            21
+          ]
+        },
+        "scope": "frontend"
+      },
+      {
+        "id": "rul-ec793db8-006",
+        "title": "Button border radius",
+        "summary": "Buttons must have an 8px border radius.",
+        "topic": "buttons",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-10-20",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/design.md",
+          "anchor": "## Components",
+          "line_range": [
+            24,
+            24
+          ]
+        },
+        "scope": "frontend"
+      },
+      {
+        "id": "rul-ec793db8-007",
+        "title": "Card design",
+        "summary": "Cards must use a 1px `slate-200` border and no shadow.",
+        "topic": "cards",
+        "tags": [
+          "ui",
+          "design"
+        ],
+        "status": "active",
+        "observed_at": "2026-10-20",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/design.md",
+          "anchor": "## Components",
+          "line_range": [
+            25,
+            25
+          ]
+        },
+        "scope": "frontend"
+      },
+      {
+        "id": "rul-b06a1ca3-005",
+        "title": "React Component Naming",
+        "summary": "React components must be named in PascalCase with `.tsx` extension.",
+        "topic": "naming-conventions",
+        "tags": [
+          "ui",
+          "coding"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/structure.md",
+          "anchor": "## Naming conventions",
+          "line_range": [
+            23,
+            23
+          ]
+        },
+        "scope": "frontend"
+      },
+      {
+        "id": "rul-b06a1ca3-006",
+        "title": "Python Module Naming",
+        "summary": "Python modules must be named in snake_case.",
+        "topic": "naming-conventions",
+        "tags": [
+          "backend",
+          "coding"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/structure.md",
+          "anchor": "## Naming conventions",
+          "line_range": [
+            24,
+            24
+          ]
+        },
+        "scope": "backend"
+      },
+      {
+        "id": "rul-b06a1ca3-007",
+        "title": "Database Table Naming",
+        "summary": "Database tables must be named in plural snake_case.",
+        "topic": "naming-conventions",
+        "tags": [
+          "database",
+          "coding"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/structure.md",
+          "anchor": "## Naming conventions",
+          "line_range": [
+            25,
+            25
+          ]
+        },
+        "scope": "db"
+      },
+      {
+        "id": "rul-b06a1ca3-008",
+        "title": "API Route Naming",
+        "summary": "API routes must follow `/api/v1/<resource>` in kebab-case.",
+        "topic": "naming-conventions",
+        "tags": [
+          "api",
+          "coding"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/structure.md",
+          "anchor": "## Naming conventions",
+          "line_range": [
+            26,
+            26
+          ]
+        },
+        "scope": "backend"
+      },
+      {
+        "id": "rul-40157a0e-008",
+        "title": "Backend RAM Constraint",
+        "summary": "The backend process must stay under 512 MB of RAM due to hosting constraints.",
+        "topic": "hosting-constraints",
+        "tags": [
+          "backend",
+          "hosting"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/tech.md",
+          "anchor": "## Hosting constraints",
+          "line_range": [
+            21,
+            22
+          ]
+        },
+        "scope": "backend"
+      },
+      {
+        "id": "rul-2d5d10cf-001",
+        "title": "Use type hints in Python and strict mode in TypeScript",
+        "summary": "Use type hints everywhere in Python and strict mode in TypeScript.",
+        "topic": "coding-conventions",
+        "tags": [
+          "coding",
+          "typescript",
+          "python"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "## Conventions",
+          "line_range": [
+            12,
+            12
+          ]
+        },
+        "scope": null
+      },
+      {
+        "id": "rul-2d5d10cf-002",
+        "title": "Test every API endpoint with pytest",
+        "summary": "Every API endpoint needs a pytest test.",
+        "topic": "testing",
+        "tags": [
+          "testing",
+          "api"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "## Conventions",
+          "line_range": [
+            13,
+            13
+          ]
+        },
+        "scope": null
+      },
+      {
+        "id": "rul-2d5d10cf-003",
+        "title": "Do not edit merged Alembic migrations",
+        "summary": "Never edit an Alembic migration that was already merged to `main` - always create a new one.",
+        "topic": "database-migrations",
+        "tags": [
+          "database",
+          "migrations"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "## Conventions",
+          "line_range": [
+            14,
+            14
+          ]
+        },
+        "scope": null
+      },
+      {
+        "id": "rul-2d5d10cf-006",
+        "title": "Backend RAM constraint",
+        "summary": "The backend runs on Render free tier with 512 MB RAM maximum. Avoid heavy dependencies like pandas or ML libraries.",
+        "topic": "backend-constraints",
+        "tags": [
+          "backend",
+          "performance"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "## Constraints",
+          "line_range": [
+            23,
+            24
+          ]
+        },
+        "scope": "backend"
+      }
+    ],
+    "warnings": [
+      {
+        "id": "war-29759012-006",
+        "title": "Sensitive billing webhook code",
+        "summary": "The `backend/app/billing/webhooks.py` file is highly sensitive; changes can lead to revenue loss or unauthorized access.",
+        "topic": "billing-webhooks",
+        "tags": [
+          "security",
+          "billing"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-11",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/plans/billing-integration.md",
+          "anchor": "## WARNING - sensitive code (2026-12-11)",
+          "line_range": [
+            16,
+            21
+          ]
+        },
+        "area": "backend/app/billing/webhooks.py",
+        "severity": "high"
+      },
+      {
+        "id": "war-f6a0c2fb-001",
+        "title": "Flaky notifications worker",
+        "summary": "The notifications worker (RQ) is flaky, causing duplicate emails after Redis reconnects.",
+        "topic": "background-jobs",
+        "tags": [
+          "worker",
+          "email"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-12",
+        "date_source": "text",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/notes/session-2026-12-12.md",
+          "anchor": "## Insights",
+          "line_range": [
+            8,
+            10
+          ]
+        },
+        "area": "notifications worker (RQ)",
+        "severity": "medium"
+      },
+      {
+        "id": "war-6590a6f6-008",
+        "title": "Auth refresh token rotation",
+        "summary": "Do not touch `app/auth/refresh.py` (refresh token rotation) unless the task explicitly asks for it.",
+        "topic": "auth",
+        "tags": [
+          "backend",
+          "security"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "cursor",
+          "file": ".cursor/rules/backend.mdc",
+          "anchor": "## Auth - careful",
+          "line_range": [
+            24,
+            24
+          ]
+        },
+        "area": "app/auth/refresh.py",
+        "severity": "high"
+      },
+      {
+        "id": "war-40157a0e-009",
+        "title": "Avoid Large Libraries in Backend",
+        "summary": "Avoid loading large libraries or caching whole tables in memory due to RAM constraints.",
+        "topic": "memory-usage",
+        "tags": [
+          "backend",
+          "performance"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/steering/tech.md",
+          "anchor": "## Hosting constraints",
+          "line_range": [
+            22,
+            22
+          ]
+        },
+        "area": "backend",
+        "severity": "high"
+      },
+      {
+        "id": "war-2d5d10cf-004",
+        "title": "JWT refresh token rotation",
+        "summary": "Do not touch `backend/app/auth/refresh.py` without coordinating with tests in `tests/auth/test_refresh.py`.",
+        "topic": "auth",
+        "tags": [
+          "security",
+          "auth"
+        ],
+        "status": "active",
+        "observed_at": "2026-11-10",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "## Sensitive areas - do not touch without asking",
+          "line_range": [
+            17,
+            19
+          ]
+        },
+        "area": "backend/app/auth/refresh.py",
+        "severity": "high"
+      },
+      {
+        "id": "war-2d5d10cf-005",
+        "title": "Stripe webhook handler",
+        "summary": "Do not touch `backend/app/billing/webhooks.py` without consulting `.claude/plans/billing-integration.md`.",
+        "topic": "billing",
+        "tags": [
+          "billing",
+          "stripe"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-15",
+        "date_source": "file_mtime",
+        "source": {
+          "tool": "claude_code",
+          "file": "CLAUDE.md",
+          "anchor": "## Sensitive areas - do not touch without asking",
+          "line_range": [
+            20,
+            20
+          ]
+        },
+        "area": "backend/app/billing/webhooks.py",
+        "severity": "medium"
+      }
+    ],
+    "db_changes": [
+      {
+        "id": "db_-4e26ce6d-001",
+        "title": "Initial schema creation",
+        "summary": "Created tables `users`, `projects`, and `tasks` with specified columns.",
+        "topic": "database-schema",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "status": "active",
+        "observed_at": "2026-10-30",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/db-changelog.md",
+          "anchor": "## 2026-10-30 - Initial schema (rev `0001_initial`)",
+          "line_range": [
+            6,
+            8
+          ]
+        },
+        "table": null,
+        "change_type": "add_table",
+        "fields": []
+      },
+      {
+        "id": "db_-4e26ce6d-002",
+        "title": "Add due date to tasks",
+        "summary": "Added nullable `due_date` column to `tasks` table.",
+        "topic": "database-schema",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "status": "active",
+        "observed_at": "2026-11-18",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/db-changelog.md",
+          "anchor": "## 2026-11-18 - Due dates and priority (rev `0002_task_due_priority`)",
+          "line_range": [
+            11,
+            11
+          ]
+        },
+        "table": "tasks",
+        "change_type": "add_column",
+        "fields": [
+          "due_date"
+        ]
+      },
+      {
+        "id": "db_-4e26ce6d-003",
+        "title": "Add priority to tasks",
+        "summary": "Added `priority` column to `tasks` table with default value 2.",
+        "topic": "database-schema",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "status": "active",
+        "observed_at": "2026-11-18",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/db-changelog.md",
+          "anchor": "## 2026-11-18 - Due dates and priority (rev `0002_task_due_priority`)",
+          "line_range": [
+            12,
+            12
+          ]
+        },
+        "table": "tasks",
+        "change_type": "add_column",
+        "fields": [
+          "priority"
+        ]
+      },
+      {
+        "id": "db_-4e26ce6d-004",
+        "title": "Add user locale",
+        "summary": "Added `locale` column to `users` table with default value 'he'.",
+        "topic": "database-schema",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-02",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/db-changelog.md",
+          "anchor": "## 2026-12-02 - User locale (rev `0003_user_locale`)",
+          "line_range": [
+            15,
+            15
+          ]
+        },
+        "table": "users",
+        "change_type": "add_column",
+        "fields": [
+          "locale"
+        ]
+      },
+      {
+        "id": "db_-4e26ce6d-005",
+        "title": "Remove user phone",
+        "summary": "Removed `phone` column from `users` table.",
+        "topic": "database-schema",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-02",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/db-changelog.md",
+          "anchor": "## 2026-12-02 - User locale (rev `0003_user_locale`)",
+          "line_range": [
+            16,
+            16
+          ]
+        },
+        "table": "users",
+        "change_type": "remove_column",
+        "fields": [
+          "phone"
+        ]
+      },
+      {
+        "id": "db_-4e26ce6d-006",
+        "title": "Add task comments table",
+        "summary": "Added new table `task_comments`.",
+        "topic": "database-schema",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-09",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/db-changelog.md",
+          "anchor": "## 2026-12-09 - Task comments (rev `0004_task_comments`)",
+          "line_range": [
+            19,
+            19
+          ]
+        },
+        "table": "task_comments",
+        "change_type": "add_table",
+        "fields": []
+      },
+      {
+        "id": "db_-4e26ce6d-007",
+        "title": "Rename projects owner to owner_id",
+        "summary": "Renamed `owner` column to `owner_id` in `projects` table and added foreign key to `users.id`.",
+        "topic": "database-schema",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-09",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/db-changelog.md",
+          "anchor": "## 2026-12-09 - Task comments (rev `0004_task_comments`)",
+          "line_range": [
+            20,
+            20
+          ]
+        },
+        "table": "projects",
+        "change_type": "rename_column",
+        "fields": [
+          "owner",
+          "owner_id"
+        ]
+      },
+      {
+        "id": "db_-4e26ce6d-008",
+        "title": "Add feature flags table",
+        "summary": "Added new table `feature_flags` with specified columns.",
+        "topic": "database-schema",
+        "tags": [
+          "db",
+          "schema"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-10",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/db-changelog.md",
+          "anchor": "## 2026-12-10 - Feature flags (rev `0005_feature_flags`)",
+          "line_range": [
+            23,
+            23
+          ]
+        },
+        "table": "feature_flags",
+        "change_type": "add_table",
+        "fields": []
+      },
+      {
+        "id": "db_-3f1e5b04-007",
+        "title": "Feature flags table added",
+        "summary": "Store feature flags in a `feature_flags` table instead of environment variables.",
+        "topic": "feature-flags",
+        "tags": [
+          "database"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-10",
+        "date_source": "text",
+        "source": {
+          "tool": "claude_code",
+          "file": ".claude/notes/decisions.md",
+          "anchor": "## 2026-12-10 - Feature flags in the database",
+          "line_range": [
+            31,
+            33
+          ]
+        },
+        "table": "feature_flags",
+        "change_type": "add_table",
+        "fields": []
+      },
+      {
+        "id": "db_-92655584-002",
+        "title": "Add task_comments table",
+        "summary": "New table `task_comments` added with columns: `id`, `task_id`, `author_id`, `body`, `created_at`, `deleted_at`.",
+        "topic": "task-comments-table",
+        "tags": [
+          "database",
+          "schema"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-09",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/specs/task-comments/design.md",
+          "anchor": "## Data model",
+          "line_range": [
+            6,
+            15
+          ]
+        },
+        "table": "task_comments",
+        "change_type": "add_table",
+        "fields": [
+          "id",
+          "task_id",
+          "author_id",
+          "body",
+          "created_at",
+          "deleted_at"
+        ]
+      },
+      {
+        "id": "db_-cc789363-001",
+        "title": "Soft delete comments",
+        "summary": "Add `deleted_at` column to comments table for soft deletion",
+        "topic": "comments-table",
+        "tags": [
+          "database",
+          "soft-delete"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-04",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/specs/task-comments/requirements.md",
+          "anchor": "### Requirement 3 - Deleting",
+          "line_range": [
+            21,
+            21
+          ]
+        },
+        "table": "comments",
+        "change_type": "add_column",
+        "fields": [
+          "deleted_at"
+        ]
+      },
+      {
+        "id": "db_-9cdf6b15-001",
+        "title": "Create task_comments table",
+        "summary": "Alembic migration created for the `task_comments` table.",
+        "topic": "task-comments-table",
+        "tags": [
+          "database",
+          "migration"
+        ],
+        "status": "active",
+        "observed_at": "2026-12-09",
+        "date_source": "text",
+        "source": {
+          "tool": "kiro",
+          "file": ".kiro/specs/task-comments/tasks.md",
+          "anchor": "# Implementation Plan: Task Comments",
+          "line_range": [
+            3,
+            3
+          ]
+        },
+        "table": "task_comments",
+        "change_type": "add_table",
+        "fields": []
+      }
+    ]
+  }
+}

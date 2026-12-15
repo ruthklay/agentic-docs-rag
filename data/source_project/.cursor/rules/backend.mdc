@@ -1,0 +1,24 @@
+---
+description: Rules for the FastAPI backend
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# Backend rules
+
+- Routers live in `backend/app/api/`, one file per resource.
+- Validate request bodies with Pydantic v2 models; never trust raw dicts.
+- Return errors in the shape `{"detail": "...", "code": "..."}`.
+- Database access only through SQLAlchemy sessions from `get_db()`; no raw SQL strings
+  except in migrations.
+
+## Migrations
+- Never modify a migration that was already applied in production. Create a new revision.
+- Every migration must have a working `downgrade()`.
+
+## Memory limit
+- Remember the Render free tier limit of **512 MB RAM**: stream large query results,
+  paginate list endpoints (max 100 items per page).
+
+## Auth - careful
+- Do not touch `app/auth/refresh.py` (refresh token rotation) unless the task explicitly asks for it.

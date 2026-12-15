@@ -1,0 +1,16 @@
+llama-index-core==0.14.26
+llama-index-embeddings-cohere==0.10.0
+llama-index-llms-cohere==0.10.0
+llama-index-postprocessor-cohere-rerank==0.11.0
+llama-index-vector-stores-pinecone==0.10.0
+pinecone==9.1.0
+gradio==5.50.0
+python-dotenv
+pydantic>=2
+truststore
+# Pinned to builds that Windows Smart App Control allows to load
+sqlalchemy==2.0.39
+regex==2024.11.6
+# tests
+pytest
+pytest-asyncio

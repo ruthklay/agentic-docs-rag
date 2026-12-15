@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Agentic Docs RAG - Workflow</title>
+<style>
+  body { font-family: "Segoe UI", Rubik, system-ui, sans-serif; margin: 2rem auto; max-width: 1100px; color: #1e293b; }
+  h1 { margin-bottom: .2rem; }
+  p.sub { color: #64748b; margin-top: 0; }
+  .diagram { direction: ltr; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem; }
+  table { border-collapse: collapse; width: 100%; margin-top: 1.5rem; font-size: .95rem; }
+  th, td { border: 1px solid #e2e8f0; padding: .5rem .7rem; text-align: right; vertical-align: top; }
+  th { background: #f1f5f9; }
+  code { direction: ltr; unicode-bidi: embed; background: #f1f5f9; padding: 0 .3rem; border-radius: 4px; }
+  .legend span { display: inline-block; padding: .15rem .6rem; border-radius: 6px; margin-inline-end: .5rem; font-size: .85rem; }
+</style>
+</head>
+<body>
+<h1>תרשים זרימה: DocsRAGWorkflow</h1>
+<p class="sub">Workflow מבוסס אירועים (LlamaIndex Workflows). כל חץ הוא Event, וכל מלבן הוא Step.</p>
+<p class="legend">
+  <span style="background:#ccfbf1">Step עם LLM</span>
+  <span style="background:#e0e7ff">Step בלי LLM</span>
+  <span style="background:#fee2e2">סיום (StopEvent)</span>
+</p>
+<div class="diagram">
+<pre class="mermaid">
+flowchart TD
+    START([StartEvent: question]) --> V[validate_input<br/>sanity checks]
+    V -- "invalid: empty / too short / too long" --> STOP1([StopEvent: error message])
+    V -- QuestionValidated --> R{{route<br/>LLMSingleSelector}}
+
+    R -- "SemanticSearchEvent<br/>how / what / why" --> RET[retrieve<br/>Pinecone + cutoff + Cohere rerank]
+    R -- "StructuredQueryEvent<br/>lists / latest / time range" --> GQ[generate_structured_query<br/>LLM fills StructuredQuery]
+
+    RET -- NodesRetrieved --> EV{evaluate_retrieval<br/>confidence check}
+    EV -- "ContextReady" --> SYN[synthesize<br/>Response Synthesizer]
+    EV -- "LowConfidenceEvent<br/>attempt &lt; max" --> RW[rewrite_query<br/>English + keywords]
+    RW -- SemanticSearchEvent --> RET
+    EV -- "empty after all attempts" --> GQ
+    EV -- "nothing anywhere" --> STOP2([StopEvent: no answer])
+
+    GQ -- StructuredQueryReady --> RUN[run_structured_query<br/>filter knowledge.json]
+    GQ -- "generation failed" --> RET
+    RUN -- StructuredResultsEvent --> ANS[answer_from_structured<br/>LLM phrases full list]
+    RUN -- "0 items: fallback" --> RET
+
+    SYN --> STOP3([StopEvent: answer + sources])
+    ANS --> STOP3
+
+    classDef llm fill:#ccfbf1,stroke:#0f766e;
+    classDef nollm fill:#e0e7ff,stroke:#4f46e5;
+    classDef stop fill:#fee2e2,stroke:#dc2626;
+    class R,GQ,RW,SYN,ANS llm;
+    class V,RET,EV,RUN nollm;
+    class STOP1,STOP2,STOP3 stop;
+</pre>
+</div>
+
+<table>
+  <tr><th>Step</th><th>קלט (Event)</th><th>פלט אפשרי (Event)</th><th>LLM?</th></tr>
+  <tr><td><code>validate_input</code></td><td>StartEvent</td><td>QuestionValidated / StopEvent</td><td>לא</td></tr>
+  <tr><td><code>route</code></td><td>QuestionValidated</td><td>SemanticSearchEvent / StructuredQueryEvent</td><td>כן (selector)</td></tr>
+  <tr><td><code>retrieve</code></td><td>SemanticSearchEvent</td><td>NodesRetrieved</td><td>לא (embedding + rerank)</td></tr>
+  <tr><td><code>evaluate_retrieval</code></td><td>NodesRetrieved</td><td>ContextReady / LowConfidenceEvent / StructuredQueryEvent / StopEvent</td><td>לא</td></tr>
+  <tr><td><code>rewrite_query</code></td><td>LowConfidenceEvent</td><td>SemanticSearchEvent</td><td>כן</td></tr>
+  <tr><td><code>synthesize</code></td><td>ContextReady</td><td>StopEvent</td><td>כן</td></tr>
+  <tr><td><code>generate_structured_query</code></td><td>StructuredQueryEvent</td><td>StructuredQueryReady / SemanticSearchEvent</td><td>כן</td></tr>
+  <tr><td><code>run_structured_query</code></td><td>StructuredQueryReady</td><td>StructuredResultsEvent / SemanticSearchEvent / StopEvent</td><td>לא</td></tr>
+  <tr><td><code>answer_from_structured</code></td><td>StructuredResultsEvent</td><td>StopEvent</td><td>כן</td></tr>
+</table>
+
+<p><b>State</b> (<code>RAGState</code>): השאלה המקורית, המסלול שנבחר והסיבה, מספר ניסיונות החיפוש,
+באילו מסלולים כבר ניסינו, ו-trace של המסלול. כך נמנעות לולאות אינסופיות בין שני המסלולים.</p>
+
+<script type="module">
+  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+  mermaid.initialize({ startOnLoad: true, theme: "neutral", flowchart: { curve: "basis" } });
+</script>
+</body>
+</html>

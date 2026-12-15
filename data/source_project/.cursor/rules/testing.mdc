@@ -1,0 +1,11 @@
+---
+description: Testing conventions
+alwaysApply: true
+---
+
+# Testing
+
+- Backend: pytest with a real PostgreSQL test database (from docker compose), not SQLite.
+- Frontend: Vitest + React Testing Library.
+- Every bug fix comes with a regression test.
+- Minimum coverage for `app/auth` and `app/billing`: 90%.
